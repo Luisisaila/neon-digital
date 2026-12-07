@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEON DIGITAL creates thoughtful digital tools for planning, productivity and everyday progress.">
+  <meta name="theme-color" content="#F2EBDD">
+  <title>NEON DIGITAL — Digital Tools for a Better You</title>
+  <style>
+    :root{
+      --cream:#F2EBDD; --white:#FFFFFF; --taupe:#C9BDAA;
+      --espresso:#51483E; --muted:#827565; --line:rgba(81,72,62,.16);
+      --shadow:0 18px 50px rgba(81,72,62,.09); --serif:Georgia,"Times New Roman",serif;
+      --sans:Arial,Helvetica,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--espresso);font-family:var(--sans);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(242,235,221,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-family:var(--serif);font-size:23px;letter-spacing:.13em;font-weight:600;white-space:nowrap}
+    .navlinks{display:flex;gap:30px;align-items:center;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+    .navlinks a{padding:10px 0;opacity:.8}
+    .navlinks a:hover{opacity:1;border-bottom:1px solid var(--espresso)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:50px;padding:9px 14px;color:var(--espresso)}
+    .hero{padding:94px 0 86px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:58px}
+    .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6.6vw,82px);line-height:1.04;letter-spacing:-.04em;margin:19px 0 22px}
+    h1 em{font-weight:400;color:var(--muted)}
+    .lead{max-width:510px;font-size:16px;color:#71675b;margin-bottom:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border:1px solid var(--espresso);border-radius:2px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:.2s}
+    .btn:hover{background:var(--espresso);color:var(--white)}
+    .hero-art{position:relative;min-height:440px;background:#e8ddcb;border-radius:48% 48% 3px 3px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(81,72,62,.18);border-radius:50%}
+    .hero-art:before{width:360px;height:360px}.hero-art:after{width:460px;height:460px}
+    .art-label{position:absolute;bottom:25px;left:30px;font-family:var(--serif);font-style:italic;font-size:18px;color:#756858}
+    .stationery{position:relative;z-index:1;display:flex;align-items:center;gap:14px;transform:rotate(-5deg)}
+    .book{width:150px;height:220px;border-radius:7px 13px 13px 7px;background:#fbf8f1;border:1px solid #d5c7b2;box-shadow:12px 18px 25px rgba(81,72,62,.15);display:flex;align-items:center;justify-content:center;position:relative}
+    .book:before{content:"";position:absolute;left:12px;top:0;bottom:0;border-left:2px solid #d7c8b3}
+    .book svg{width:84px;height:84px;opacity:.75}
+    .book.small{width:128px;height:184px;transform:translateY(25px) rotate(9deg);background:#eee5d7}
+    .book.tall{transform:translateY(-13px) rotate(4deg)}
+    .section{padding:88px 0}
+    .section.white{background:var(--white)}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 48px}
+    h2{font-family:var(--serif);font-size:clamp(36px,4.5vw,54px);font-weight:400;line-height:1.12;margin:12px 0 16px}
+    .section-head p{color:var(--muted);font-size:15px}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .product{background:#faf8f3;border:1px solid var(--line);padding:16px 16px 25px;transition:transform .25s,box-shadow .25s}
+    .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-art{height:220px;background:#eae1d3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .product-art.finance{background:#e8dfd1}.product-art.study{background:#eee8dd}.product-art.daily{background:#e7dfd2}
+    .mini-book{width:132px;height:166px;background:#fbf8f1;border:1px solid #d3c4ae;border-radius:5px;box-shadow:9px 13px 20px rgba(81,72,62,.13);display:flex;align-items:center;justify-content:center;transform:rotate(-6deg)}
+    .mini-book svg{width:75px;height:75px;stroke:#8b7964;fill:none;stroke-width:1.6}
+    .product-number{font-size:10px;letter-spacing:.18em;color:var(--muted);margin:23px 0 8px}
+    .product h3{font-family:var(--serif);font-size:25px;font-weight:400;margin:0 0 7px}
+    .product p{font-size:13px;color:var(--muted);margin:0}
+    .philosophy{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
+    .quote-mark{font-family:var(--serif);font-size:100px;line-height:.7;color:var(--taupe)}
+    .philosophy h2{max-width:440px}
+    .philosophy-copy{max-width:590px;color:var(--muted);font-size:16px}
+    .values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:45px}
+    .value{border-top:1px solid var(--line);padding-top:17px}
+    .value strong{display:block;font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:6px}
+    .value span{font-size:12px;color:var(--muted)}
+    .about-band{background:#e8dfd1;padding:80px 0;text-align:center}
+    .about-band p{max-width:670px;margin:0 auto;color:#71675b}
+    .contact{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .contact p{color:var(--muted);margin:0}
+    footer{background:var(--espresso);color:#f7f2e9;padding:35px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .footer-brand{font-family:var(--serif);letter-spacing:.14em;font-size:19px}
+    .footer-note{font-size:11px;color:#d4c9ba;letter-spacing:.06em}
+    @media(max-width:800px){
+      .hero{grid-template-columns:1fr;padding:68px 0;gap:35px}
+      .hero-art{min-height:350px}
+      .products{grid-template-columns:1fr;max-width:520px;margin:auto}
+      .product-art{height:230px}
+      .philosophy{grid-template-columns:1fr;gap:20px}
+      .values{grid-template-columns:repeat(2,1fr)}
+      .contact{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:620px){
+      .nav{height:68px}.menu-btn{display:block}
+      .navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:18px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:12px}
+      .navlinks.open{display:flex}
+      .brand{font-size:19px}
+      .wrap{width:min(100% - 34px,1160px)}
+      .section{padding:65px 0}
+      .hero-art{min-height:300px}
+      .book{width:112px;height:170px}.book.small{width:96px;height:145px}
+      .values{gap:20px}
+      .footer-inner{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">NEON DIGITAL</a>
+      <button class="menu-btn" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">MENU</button>
+      <nav class="navlinks" id="navlinks">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#products" onclick="closeMenu()">Our Products</a>
+        <a href="#about" onclick="closeMenu()">About Us</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Thoughtful digital essentials</div>
+        <h1>Digital tools<br><em>for a better you.</em></h1>
+        <p class="lead">Beautifully simple tools to help you plan with purpose, stay organized and make everyday progress — one small step at a time.</p>
+        <a class="btn" href="#products">Explore our products</a>
+      </div>
+      <div class="hero-art" aria-label="Minimal beige planner stationery illustration">
+        <div class="stationery">
+          <div class="book small"><svg viewBox="0 0 100 100"><path d="M22 68l18-20 13 10 25-32M66 26h12v12"/><path d="M22 78h58"/></svg></div>
+          <div class="book tall"><svg viewBox="0 0 100 100"><path d="M50 17c-18 0-30 14-30 31 0 18 13 31 30 31s30-13 30-31c0-17-12-31-30-31z"/><path d="M39 47h.5M61 47h.5M40 62c6 7 14 7 20 0"/></svg></div>
+          <div class="book"><svg viewBox="0 0 100 100"><path d="M22 25h56v54H22zM33 42l7 7 13-15M33 63l7 7 13-15M60 43h10M60 64h10"/></svg></div>
+        </div>
+        <div class="art-label">Plan gently. Grow steadily.</div>
+      </div>
+    </section>
+
+    <section class="section white" id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Made for everyday progress</div>
+          <h2>Our Products</h2>
+          <p>Discover our collection of digital tools, created to make everyday life simpler, more organized and more productive.</p>
+        </div>
+        <div class="products">
+          <article class="product">
+            <div class="product-art finance"><div class="mini-book"><svg viewBox="0 0 100 100"><path d="M50 18v64M67 31c-5-8-30-9-34 2-7 19 36 10 36 29 0 13-22 19-38 7"/></svg></div></div>
+            <div class="product-number">01 — FINANCIAL PLANNING</div>
+            <h3>Savings Planner</h3>
+            <p>Take control of your money. Track income, manage spending and work towards your savings goals with clarity.</p>
+          </article>
+          <article class="product">
+            <div class="product-art study"><div class="mini-book"><svg viewBox="0 0 100 100"><path d="M15 36l35-17 35 17-35 17zM29 44v20c13 11 29 11 42 0V44M85 37v28"/></svg></div></div>
+            <div class="product-number">02 — STUDY & LEARNING</div>
+            <h3>Student Planner</h3>
+            <p>Make every study day count. Organize assignments, track deadlines and plan focused study sessions.</p>
+          </article>
+          <article class="product">
+            <div class="product-art daily"><div class="mini-book"><svg viewBox="0 0 100 100"><path d="M22 25h56v54H22zM32 41l6 6 11-13M32 61l6 6 11-13M58 43h11M58 63h11"/></svg></div></div>
+            <div class="product-number">03 — DAILY ORGANIZATION</div>
+            <h3>Daily Productivity Planner</h3>
+            <p>Plan your tasks, organize priorities, build better habits and create routines that support your goals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap philosophy">
+        <div>
+          <div class="quote-mark">“</div>
+          <div class="eyebrow">A little about us</div>
+          <h2>Small steps create meaningful progress.</h2>
+        </div>
+        <div>
+          <p class="philosophy-copy">At NEON DIGITAL, we believe a more organized life begins with simple, thoughtful choices. Our goal is to create practical and beautiful digital tools that make planning feel less overwhelming and everyday progress more achievable.</p>
+          <p class="philosophy-copy">We focus on clarity, simplicity and intentional design — so you can spend less time feeling scattered and more time moving towards what matters to you.</p>
+          <div class="values">
+            <div class="value"><strong>Simplicity</strong><span>Clear tools, easy to use.</span></div>
+            <div class="value"><strong>Organization</strong><span>More structure in your day.</span></div>
+            <div class="value"><strong>Progress</strong><span>Small steps, steady growth.</span></div>
+            <div class="value"><strong>Thoughtful design</strong><span>Useful and beautiful details.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-band">
+      <div class="wrap">
+        <div class="eyebrow">Our promise</div>
+        <h2>Plan better. Live with intention.</h2>
+        <p>We create with purpose, design with care and believe in progress, one day at a time. Thank you for being here.</p>
+      </div>
+    </section>
+
+    <section class="section white" id="contact">
+      <div class="wrap contact">
+        <div>
+          <div class="eyebrow">Stay connected</div>
+          <h2>Let’s make room for progress.</h2>
+          <p>Have a question or a thought to share? We’d love to hear from you.</p>
+        </div>
+        <a class="btn" href="mailto:hello@neondigital.example?subject=Hello%20NEON%20DIGITAL">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">NEON DIGITAL</div>
+      <div class="footer-note">DIGITAL TOOLS FOR A BETTER YOU</div>
+      <div class="footer-note">© <span id="year"></span> NEON DIGITAL</div>
+    </div>
+  </footer>
+  <script>
+    function toggleMenu(){
+      const nav=document.getElementById('navlinks');
+      const button=document.querySelector('.menu-btn');
+      nav.classList.toggle('open');
+      button.setAttribute('aria-expanded',nav.classList.contains('open')?'true':'false');
+    }
+    function closeMenu(){
+      const nav=document.getElementById('navlinks');
+      const button=document.querySelector('.menu-btn');
+      nav.classList.remove('open');
+      button.setAttribute('aria-expanded','false');
+    }
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
